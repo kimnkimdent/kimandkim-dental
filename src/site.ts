@@ -14,7 +14,7 @@ export const SITE = {
   since: 2012,
   // 검색엔진 소유 확인 코드. 검색 등록 단계에서 채운다.
   verification: {
-    google: '',
+    google: 'MLUkrkVnWcxNvKG45BA2MC0GLgNqaMqKo1BQLKizHQE',
     naver: '',
     daum: '',
   },

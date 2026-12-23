@@ -70,7 +70,7 @@
 
 ## 김앤김치과 작업 규칙(다른 컴퓨터에서도 지킬 것)
 - 저장소: GitHub `kimnkimdent/kimandkim-dental`(비공개). 작업 시작 전 `git pull`, 끝나면 저장 후 `git push`. 다른 컴퓨터에서 처음이면 Git·Node(LTS)·GitHub CLI를 winget으로 설치하고 `gh auth login` 뒤 `gh repo clone kimnkimdent/kimandkim-dental C:\kimandkim-dental`, `npm install`.
-- 도메인은 www.kimnkim.co.kr(DNS: 호스트코코아). 도메인 연결을 검색 등록보다 먼저 한다.
+- 도메인은 www.kimnkim.co.kr(DNS: Cloudflare, 도메인 등록은 아직 아임웹). 도메인 연결을 검색 등록보다 먼저 한다.
 - 김앤김치과는 교정 진료를 하지 않는다. 교정이 필요하면 교정 전문 치과를 안내한다는 식으로만 쓴다.
 - 사이트 글은 합니다체(~니다)로 쓴다. 원장님 인터뷰·역지사지 노트 인용, 환자 말투 질문, '이런 고민 있으신가요?' 말풍선만 예외.
 - 모든 정보는 김앤김치과 것이어야 한다(루트 템플릿 흔적 금지). 페이지마다 Layout에 title·description(80–150자, 파주/운정 포함)·keywords·crumbs, 진료 페이지는 treatment·procedures까지. 병원 정보는 src/site.ts, 원장·진료는 src/seo.ts, Q&A는 src/data/qna.json.
