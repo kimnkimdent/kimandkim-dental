@@ -85,6 +85,7 @@ const kw = [...new Set([...keywords, SITE.name, ...topics.slice(0, 8)])].join(',
     <meta name="twitter:image" content={ogImage} />
     {SITE.verification.google && <meta name="google-site-verification" content={SITE.verification.google} />}
     {SITE.verification.naver && <meta name="naver-site-verification" content={SITE.verification.naver} />}
+    {SITE.verification.bing && <meta name="msvalidate.01" content={SITE.verification.bing} />}
 
     {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   </head>

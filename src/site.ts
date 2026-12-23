@@ -16,6 +16,7 @@ export const SITE = {
   verification: {
     google: 'MLUkrkVnWcxNvKG45BA2MC0GLgNqaMqKo1BQLKizHQE',
     naver: '396019b856b5945fa67305fd11b3dd7c2619410a',
+    bing: '7CB586017155882D619E28A7116B058B',
     daum: '',
   },
   // 상단 메뉴. children이 있으면 마우스를 올리면(휴대폰은 펼치면) 하위 메뉴가 나온다.
