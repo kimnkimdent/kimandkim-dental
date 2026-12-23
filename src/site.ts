@@ -15,7 +15,7 @@ export const SITE = {
   // 검색엔진 소유 확인 코드. 검색 등록 단계에서 채운다.
   verification: {
     google: 'MLUkrkVnWcxNvKG45BA2MC0GLgNqaMqKo1BQLKizHQE',
-    naver: '',
+    naver: '396019b856b5945fa67305fd11b3dd7c2619410a',
     daum: '',
   },
   // 상단 메뉴. children이 있으면 마우스를 올리면(휴대폰은 펼치면) 하위 메뉴가 나온다.
