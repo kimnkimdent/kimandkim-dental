@@ -1,9 +1,10 @@
 ---
 import Disclaimer from '../components/Disclaimer.astro';
 import checkup1 from '../assets/kids/checkup1-v9.jpg';
+import checkup18m from '../assets/kids/checkup-18m-blue.jpg';
 import checkup2 from '../assets/kids/checkup2-v9.jpg';
 import checkup3 from '../assets/kids/checkup3-v6.jpg';
-const checkupImgs = [checkup1, checkup2, checkup3];
+const checkupImgs = [checkup18m, checkup1, checkup2, checkup3];
 import ImageCard from '../components/ImageCard.astro';
 import first1 from '../assets/kids/first1-v6.jpg';
 import first2 from '../assets/kids/first2-v6.jpg';
@@ -30,8 +31,9 @@ import crooked from '../assets/kids/crooked-v3.jpg';
 
 const checkups = [
   { t: '1차', d: '생후 18~29개월', x: '첫 이가 잘 나고 있는지, 젖병·밤중 수유로 인한 충치는 없는지 살핍니다.' },
-  { t: '2차', d: '생후 42~53개월', x: '유치 충치와 양치 습관을 확인하고, 집에서 닦는 방법을 알려 드립니다.' },
-  { t: '3차', d: '생후 54~65개월', x: '영구치가 나오기 전 유치 상태와 맞물림을 점검합니다.' },
+  { t: '2차', d: '생후 30~41개월', x: '유치가 거의 다 나는 시기입니다. 어금니 사이에 충치가 없는지, 양치가 잘 되고 있는지 살핍니다.' },
+  { t: '3차', d: '생후 42~53개월', x: '유치 충치와 양치 습관을 확인하고, 집에서 닦는 방법을 알려 드립니다.' },
+  { t: '4차', d: '생후 54~65개월', x: '영구치가 나오기 전 유치 상태와 맞물림을 점검합니다.' },
 ];
 import WorryBand from '../components/WorryBand.astro';
 const worries = ["아이가 치과를 너무 무서워해요","첫 치과는 언제 가야 하나요?","유치는 빠질 텐데 꼭 치료해야 하나요?","밤에 젖병을 물고 자요","이 사이가 까맣게 보여요","양치를 싫어해서 매번 전쟁이에요","영구치가 삐뚤게 나고 있어요","넘어져서 앞니를 다쳤어요"];
@@ -80,12 +82,12 @@ const chapters = SITE.nav.find((n) => n.href === '/kids/')!.children!;
   <ChapterHead id="checkup" photo={chTreat} position="50% 28%" index={2} title="영유아 구강검진" lead="무료 국가 검진과 충치 예방" items={chapters} />
 
   <Section title="나라에서 지원하는 *무료 영유아 구강검진*으로,|시기에 맞춰 아이 치아를 꼼꼼히 살핍니다">
-    <ol class="grid gap-3 md:grid-cols-3 lg:mx-auto lg:max-w-[96rem]">
+    <ol class="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
       {
         checkups.map((c, i) => (
           <li class="flex flex-col overflow-hidden rounded-3xl border border-border bg-background">
             {/* 글 크기·색은 위 '처음 오는 아이' 카드(ImageCard)와 같게: 제목 t-head 굵게, 설명 t-body 회색 */}
-            <Image src={checkupImgs[i]} alt={`${c.t} 영유아 구강검진 그림`} widths={[320, 640]} sizes="(min-width: 768px) 30vw, 100vw" class="aspect-square h-auto w-full object-cover" />
+            <Image src={checkupImgs[i]} alt={`${c.t} 영유아 구강검진 그림`} widths={[320, 640]} sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw" class="aspect-square h-auto w-full object-cover" />
             <div class="flex flex-1 flex-col border-t border-border p-6">
               <h3 class="flex items-center gap-2.5 t-head font-bold">
                 <span class="flex h-8 shrink-0 items-center justify-center rounded-full bg-primary px-3 t-body font-bold text-primary-foreground">{c.t}</span>
