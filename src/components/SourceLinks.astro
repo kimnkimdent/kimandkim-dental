@@ -1,0 +1,9 @@
+---
+// 공식 자료 출처 한 줄(보험·국가검진처럼 나라에서 정한 내용 아래에 둔다).
+interface Props { items: { name: string; href: string }[] }
+const { items } = Astro.props;
+---
+
+<p class="mt-6 t-body text-foreground-muted">
+  출처: {items.map((s, i) => (<>{i > 0 && ' · '}<a href={s.href} target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-primary">{s.name}</a></>))}
+</p>

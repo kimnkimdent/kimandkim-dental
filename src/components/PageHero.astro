@@ -14,12 +14,13 @@ interface Props {
   accent?: string[]; // 제목 안에서 하늘색(primary-bright)으로 칠할 말(예: ['2012년', '작은 약속'])
   as?: 'h1' | 'h2'; // 첫 페이지에 이어 붙일 땐 h2(한 페이지에 h1은 하나)
   suffix?: string; // 제목 뒤에 아주 작게 붙는 말(예: '김앤김치과')
+  label?: string; // 진료 페이지 제목 위 작은 줄(진료명. 지역명은 suffix 위에 나온다). h1 안에 들어가 검색·AI가 무슨 진료인지 알 수 있게 한다
   lead?: string;
   watermark?: string;
   clinic?: 'silver' | 'adult' | 'kids'; // 진료 과목 색
   icon?: 'about' | 'philosophy' | 'silver' | 'adult' | 'kids' | 'qna'; // 라벨 옆 픽토그램(홈 진료 안내와 같은 그림). 없으면 clinic 값을 쓴다
 }
-const { crumbs = [], eyebrow, title, suffix, as: Tag = 'h1', lead, watermark, clinic, icon, accent = [] } = Astro.props;
+const { crumbs = [], eyebrow, title, suffix, label, as: Tag = 'h1', lead, watermark, clinic, icon, accent = [] } = Astro.props;
 // 제목을 강조할 말 기준으로 나눈다(강조할 말은 그대로 남김)
 let parts = [title];
 for (const a of accent) parts = parts.flatMap((p) => (accent.includes(p) ? [p] : p.split(a).flatMap((t, k) => (k ? [a, t] : [t]))));
@@ -44,7 +45,7 @@ const face = !!pictogram && ['silver', 'adult', 'kids'].includes(pictogram);
       {face ? (
         <div class="relative mt-6 flex items-center gap-4 md:gap-5">
           <ServiceIcon name={pictogram!} class="size-20 shrink-0 md:size-24" />
-          <Tag class:list={['relative t-display font-bold whitespace-pre-line', 'mt-0']}>{parts.map((p) => (accent.includes(p) ? <span class="text-primary-bright">{p}</span> : p))}{suffix && <span class="ml-3 align-baseline t-mid font-semibold text-foreground-muted">{suffix}</span>}</Tag>
+          <Tag class:list={['relative t-display font-bold whitespace-pre-line', 'mt-0']}>{label && <span class="mb-1.5 block t-body font-semibold break-keep text-primary md:mb-2 md:t-mid">{label}</span>}{parts.map((p) => (accent.includes(p) ? <span class="text-primary-bright">{p}</span> : p))}{suffix && <span class="ml-3 inline-block align-baseline t-mid leading-tight font-semibold text-foreground-muted"><span class="block text-13 leading-tight font-medium md:text-14">파주 운정 </span><span class="block">{suffix}</span></span>}</Tag>
         </div>
       ) : (
         <>
