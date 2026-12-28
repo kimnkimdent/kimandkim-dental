@@ -47,11 +47,11 @@ const tabOf = (id: string) => qna.find((g) => g.items.some((i) => i.id === id))!
     <Container class="py-16 text-white">
       <div class="mx-auto flex flex-col items-center text-center">
         <Mark tone="white" blink class="mb-6 h-[7.2rem] w-auto md:h-[10rem]" />
-        <p class="t-mid font-semibold text-primary-bright">{SITE.slogan}</p>
-        <h1 class="mt-3 text-[clamp(2.2rem,6.4vw,5.2rem)] leading-tight font-bold whitespace-nowrap drop-shadow-sm">한 가족의 시간을 함께해 온 치과</h1>
+        <h1 class="text-[clamp(2.2rem,6.4vw,5.2rem)] leading-tight font-bold whitespace-nowrap drop-shadow-sm">한 가족의 시간을 함께해 온 치과</h1>
         <p class="mt-5 t-mid opacity-90 lg:whitespace-nowrap">
           아이의 첫 이부터 부모님의 틀니까지, {SITE.since}년부터 파주 운정 가족의 치아 건강을 돌봐왔습니다.
         </p>
+        <p class="mt-7 md:mt-9 text-[clamp(2rem,5.6vw,3.2rem)] leading-tight font-bold whitespace-nowrap text-primary-bright drop-shadow-sm">{SITE.slogan}</p>
       </div>
     </Container>
   </section>
