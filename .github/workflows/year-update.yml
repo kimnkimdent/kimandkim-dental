@@ -1,0 +1,22 @@
+name: Yearly number update
+
+# 병원소개의 큰 연도(2012 → 2027)는 매년 12월 28일부터 다음 해로 바뀐다(StoryBody.astro의 NOW).
+# 사이트를 다시 올려야 화면에 나오므로 매달 28·29일 0시 17분(한국 시간)에 자동으로 다시 올린다.
+# 매달 도는 이유: 공개 저장소는 60일 동안 변경이 없으면 예약 실행이 꺼지므로, 돌 때마다 예약을 다시 켜 둔다.
+on:
+  schedule:
+    - cron: '17 15 27,28 * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  redeploy:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: gh workflow run deploy.yml --ref main
+      - run: gh api -X PUT "repos/$GH_REPO/actions/workflows/year-update.yml/enable"

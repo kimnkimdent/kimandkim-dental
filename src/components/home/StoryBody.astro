@@ -20,12 +20,12 @@ import kidFriendly from '../../assets/photos/kid-friendly.jpg';
 import exterior from '../../assets/photos/exterior.jpg';
 import Accent from '../Accent.astro';
 
-// 지금 연도: 사이트를 올릴(반영할) 때의 연도로 자동으로 바뀐다(2027년에 다시 올리면 2027).
+// 표시 연도: 매년 12월 28일(한국 시간)부터 다음 해로 바뀐다. 4일을 더하면 12월 28일이 1월 1일이 된다.
+// 정적 사이트라 다시 올려야 화면이 바뀌므로 .github/workflows/year-update.yml이 매달 28·29일에 자동으로 다시 올린다.
 // 약력 = 학력·경력·수료(학회 회원 줄은 빼고), 학회 = memberOf(한글 이름 + 영문 약칭)
 const { memberOf } = DOCTOR;
 const career = DOCTOR.career.filter((c) => !c.includes('학회'));
-const NOW = Math.max(2026, new Date().getFullYear());
-const years = NOW - SITE.since; // 14
+const NOW = new Date(Date.now() + (4 * 24 + 9) * 60 * 60 * 1000).getUTCFullYear();
 
 const chapters = [
   {
