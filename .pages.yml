@@ -1,7 +1,7 @@
 # Pages CMS(app.pagescms.org) 편집 화면 설정.
 # 원장님·담당자가 웹 화면에서 궁금해요 Q&A를 추가·수정하면 src/data/qna.json이 바뀌고, 사이트가 자동으로 다시 올라간다.
 # 접근 권한: Pages CMS의 Collaborators에 이메일로 초대한 사람만 들어올 수 있다(GitHub 계정이 없어도 됨).
-media: false
+# 사진 올리기 기능은 쓰지 않는다(media 항목을 아예 적지 않으면 꺼진다. media: false는 오류).
 
 content:
   - name: qna
@@ -28,16 +28,19 @@ content:
           max: 6
         fields:
           - name: id
-            label: 분류 코드 (바꾸지 마세요)
+            label: 분류 코드 (잠김)
             type: string
+            readonly: true
             required: true
           - name: tab
-            label: 분류 이름
+            label: 분류 이름 (잠김)
             type: string
+            readonly: true
             required: true
           - name: title
-            label: 분류 제목
+            label: 분류 제목 (잠김)
             type: string
+            readonly: true
             required: true
           - name: items
             label: 질문과 답
@@ -56,5 +59,6 @@ content:
                 required: true
               - name: id
                 label: 주소용 이름 (비워 두면 자동)
-                description: 비워 두세요. 이미 있는 값은 다른 페이지가 연결해 쓰므로 바꾸지 마세요.
+                # 다른 페이지가 연결해 쓰는 값이라 화면에서 숨긴다. 새 질문은 비어 있으면 자동으로 붙는다.
                 type: string
+                hidden: true
