@@ -68,10 +68,11 @@ export const SITE = {
         { href: '/qna/#natural', label: '자연치아·심미' },
         { href: '/qna/#wisdom', label: '사랑니·구강외과' },
         { href: '/qna/#kids', label: '어린이·청소년' },
+        { href: '/qna/#guide', label: '우리 병원 안내' },
       ],
     },
   ] as { href: string; label: string; children?: { href: string; label: string }[] }[],
-  updated: '2026-12-28', // 홈페이지 내용을 마지막으로 고친 날(검색엔진용). 내용을 고치면 오늘 날짜로 바꾼다.
+  updated: '2026-12-29', // 홈페이지 내용을 마지막으로 고친 날(검색엔진용). 내용을 고치면 오늘 날짜로 바꾼다.
   contact: {
     phone: '031-8071-2500',
     // 네이버 예약(김앤김치과 예약 화면). 2026-11-19 사용자가 준 주소에서 날짜 등 뒷부분만 뺐다.

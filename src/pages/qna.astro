@@ -5,6 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import Container from '../components/Container.astro';
 import Button from '../components/Button.astro';
 import ServiceIcon from '../components/ServiceIcon.astro';
+import markLogo from '../assets/logo/mark.svg';
 import { SITE, tel, br } from '../site';
 import { qna, allQna, qnaUpdated, qnaAuthor } from '../qna';
 import { faqSchema } from '../seo';
@@ -19,6 +20,8 @@ const rows = [['/silver/', '#silver'], ['/adult/', '#implant'], ['/kids/', '#kid
   const n = SITE.nav.find((x) => x.href === page)!;
   return { label: n.label, href, items: n.children!.map((c) => ({ label: c.label, href: '#' + target[c.href] })) };
 });
+// 진료가 아닌 병원 이용 안내(진료시간·주차 등)
+rows.push({ label: '우리 병원 안내', href: '#guide', items: [{ label: '진료시간', href: '#guide-1' }, { label: '토요일·주차', href: '#guide-2' }] });
 // 분류마다 브랜드 색 안에서 진남색 → 하늘색으로 차례로 밝아진다(로고 남색 #0a659c · 하늘색 #1cb4e0 사이). 흰 글자가 읽히는 진하기까지만.
 // 분류 → 진료 안내 클리닉 캐릭터(실버·청장년·어린이)
 const face: Record<string, 'silver' | 'adult' | 'kids'> = { silver: 'silver', implant: 'adult', natural: 'adult', wisdom: 'adult', kids: 'kids' };
@@ -28,6 +31,7 @@ const tone: Record<string, string> = {
   natural: '--primary: hsl(203, 88%, 33%); --primary-surface: hsl(202, 70%, 94.5%);',
   wisdom: '--primary: hsl(198, 85%, 36%); --primary-surface: hsl(197, 75%, 94%);',
   kids: '--primary: hsl(194, 82%, 39%); --primary-surface: hsl(193, 80%, 93.5%);',
+  guide: '--primary: hsl(208, 85%, 20%); --primary-surface: hsl(208, 60%, 95%);',
 };
 ---
 
@@ -67,7 +71,9 @@ const tone: Record<string, string> = {
           <section id={g.id} class="qna-group scroll-mt-28 pt-16 md:pt-20" style={tone[g.id] ?? ''}>
             <div class="flex items-center gap-4">
               <span aria-hidden="true" class="t-display leading-none font-extrabold text-primary/15">{String(gi + 1).padStart(2, '0')}</span>
-              <ServiceIcon name={face[g.id] ?? 'adult'} class="size-16 md:size-20" />
+              {g.id === 'guide'
+                ? <img src={markLogo.src} alt="" aria-hidden="true" class="h-14 w-auto md:h-16" />
+                : <ServiceIcon name={face[g.id] ?? 'adult'} class="size-16 md:size-20" />}
               <div>
                 <p class="inline-flex rounded-full bg-primary-surface px-4 py-1.5 text-14 md:text-13 font-semibold text-primary">{g.tab}</p>
                 <h2 class="mt-2 t-headline font-extrabold">“{g.title}”</h2>
@@ -83,7 +89,7 @@ const tone: Record<string, string> = {
                 </li>
               )}
               {rest.map((it) => (
-                <li id={it.id} class="qna-item scroll-mt-28 rounded-3xl border border-border bg-background px-4 py-5 transition-colors hover:border-primary md:p-7">
+                <li id={it.id} class:list={["qna-item scroll-mt-28 rounded-3xl border border-border bg-background px-4 py-5 transition-colors hover:border-primary md:p-7", rest.length === 1 && 'md:col-span-2']}>
                   <h3 class="flex gap-2.5 text-[1.8rem] font-bold leading-snug whitespace-pre-line md:gap-3 md:t-mid">
                     <span aria-hidden="true" class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-surface t-body font-extrabold text-primary">Q</span>
                     <span class="pt-0.5">{br(it.q)}</span>

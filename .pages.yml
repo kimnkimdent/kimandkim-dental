@@ -21,11 +21,11 @@ content:
         type: string
       - name: groups
         label: 진료 분류
-        description: 분류 5개(실버·임플란트·자연치아·사랑니·어린이)는 그대로 두고, 각 분류 안의 '질문과 답'만 추가·수정해 주세요.
+        description: 분류 6개(실버·임플란트·자연치아·사랑니·어린이·우리 병원 안내)는 그대로 두고, 각 분류 안의 '질문과 답'만 추가·수정해 주세요.
         type: object
         list:
-          min: 5
-          max: 5
+          min: 6
+          max: 6
         fields:
           - name: id
             label: 분류 코드 (바꾸지 마세요)
@@ -51,7 +51,7 @@ content:
                 required: true
               - name: a
                 label: 답
-                description: 결론부터 짧게. 지역 이름은 답 안에 한 번만(예: '운정 김앤김치과에서는…'). '최고·유일·100%·무통·완치 보장' 같은 표현, 치료 후기·전후 사진은 의료법상 쓸 수 없어요.
+                description: 결론부터 짧게. 병원·지역 이름은 꼭 필요할 때만(답마다 반복하지 않기). '최고·유일·100%·무통·완치 보장' 같은 표현, 치료 후기·전후 사진은 의료법상 쓸 수 없어요.
                 type: text
                 required: true
               - name: id
