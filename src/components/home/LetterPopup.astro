@@ -1,0 +1,60 @@
+---
+// 첫 화면 새해 편지 팝업. 한국 시간 END가 지나면 저절로 뜨지 않고, 그 뒤 다시 올리면 페이지에서도 빠진다.
+// 팝업은 브라우저 기억("오늘 하루 보지 않기")과 날짜 확인이 필요해서 이 부품에만 작은 스크립트를 쓴다(사용자 요청, 2026-12-31).
+// 휴대폰: 화면 아래쪽 일부만 가린다 / PC: 가운데 카드. 다음 편지는 END·글만 바꿔 다시 쓴다.
+import Mark from '../Mark.astro';
+const END = '2027-02-01T00:00:00+09:00'; // 2027년 1월 31일 밤 12시까지
+const show = Date.now() < Date.parse(END);
+// 글은 원장님 편지 그대로 흐르게 둔다(상자·굵은 글씨로 나누지 않는다). 빈 줄 = 문단 사이
+const letter = [
+  '안녕하세요, 김정민입니다.\n2026년의 마지막 날입니다.\n한 해를 돌아보니 고마운 얼굴이 참 많이 떠올라, 오늘은 진료 기록 대신 편지를 써봅니다.',
+  '올해 진료실에서 가장 많이 들은 말은 아마 이 말일 겁니다.',
+  '“원장님, 많이 아파요?”\n“저도 아픈 걸 잘 못 참아요. 그래서 그 마음 잘 압니다. 천천히 할 테니 불편하면 바로 왼손 드세요!”\n그러면 잔뜩 굳어 있던 얼굴에 웃음이 번집니다.\n떨리는 마음에도 용기 내어 진료를 맡겨 주신 분들, 정말 멋지셨습니다.',
+  '또 생각나는 감사한 분들이 있습니다.\n제주도로 이사하신 뒤에도 몇 년째 잊지 않고 찾아와 주시는 부부가 계십니다. 정말 감사합니다.\n“거기도 치과 많을 텐데요!”\n“그냥 여기가 편해서요.”\n그 한마디에 하루 종일 기분이 좋았습니다. 어깨도 조금 으쓱했고요.',
+  '이 에피소드 외에도 정말 많은 일들이 있었습니다.\n올 때마다 한 뼘씩 자라 있는 아이들,\n스케일링하러 오셔서 즐거운 이야기를 한 보따리 풀어 주신 분들,\n가족의 손을 잡고 함께 와 주신 분들.\n덕분에 저희 진료실은 올해도 웃을 일이 많았습니다.',
+  '늘 밝은 인사로 하루를 열어 준 우리 직원들도 고맙습니다!',
+  '새해에는 더 반갑게 맞이하고, 더 귀 기울여 듣겠습니다.\n‘내가 환자라면 어떻게 할까’라는 질문도 변함없이 품고 가겠습니다.\n궁금한 것은 열 번이라도 편하게 물어보세요.\n열한 번째도 웃으며 답해 드리겠습니다.',
+  '2027년에는 맛있는 음식 마음껏 드시고, 크게 웃는 날이 훨씬 더 많으시길 바랍니다.\n지나는 길에 들러 “저 잘 지내요!” 하고 인사해 주시면, 저희가 더 크게 반기겠습니다.',
+  '올 한 해 함께해 주셔서 정말 고맙습니다.\n새해 복 듬뿍 받으시고, 새해에도 활짝 웃는 얼굴로 만나 뵙겠습니다!',
+];
+---
+
+{show && (
+  <dialog id="letter-popup" data-end={END} data-nosnippet aria-labelledby="letter-title"
+    class="group mx-auto mt-auto mb-0 w-full max-w-none overflow-hidden rounded-t-xl bg-paper font-serif text-foreground shadow-lg backdrop:bg-secondary/60 md:my-auto md:max-w-[56rem] md:rounded-md">
+    <div class="flex max-h-[88svh] flex-col">
+      <div data-letter-body tabindex="-1" class="min-h-0 overflow-y-auto overscroll-contain px-7 pt-8 pb-6 outline-none md:px-14 md:pt-12">
+        <p class="text-15 text-foreground-muted">진료실에서 보내는 새해 편지</p>
+        <h2 id="letter-title" class="mt-2 text-22 leading-snug font-bold text-primary md:text-28">올해도 덕분에 많이 웃었습니다!</h2>
+        <div class="letter-lines mt-6 text-16 break-keep md:text-18">
+          {letter.map((text) => <p data-keep-line class="whitespace-pre-line">{text}</p>)}
+          <p class="text-right">2026년 12월 31일<br />운정 야당동 진료실에서<br />김앤김치과 <span class="text-20 font-bold text-primary md:text-22">김정민</span> 드림</p>
+        </div>
+        <Mark class="mt-8 ml-auto h-9 w-auto opacity-70" />
+      </div>
+      <button type="button" data-letter-read class="mx-auto mb-4 min-h-12 shrink-0 cursor-pointer px-5 text-16 font-bold text-primary underline decoration-1 underline-offset-8 hover:opacity-80 group-data-[open-letter]:hidden">편지 이어서 읽기</button>
+      <div class="flex shrink-0 items-center justify-between px-4 pb-[env(safe-area-inset-bottom)] text-14 text-foreground-muted md:px-11">
+        <button type="button" data-letter-today class="min-h-12 cursor-pointer px-3 hover:text-primary">오늘 하루 보지 않기</button>
+        <button type="button" data-letter-close class="min-h-12 cursor-pointer px-3 hover:text-primary">닫기</button>
+      </div>
+    </div>
+  </dialog>
+  <script is:inline>
+    (() => {
+      const d = document.getElementById('letter-popup');
+      if (!d || !d.showModal || Date.now() >= Date.parse(d.dataset.end)) return;
+      const KEY = 'kimnkim-letter-hide';
+      const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+      try { if (localStorage.getItem(KEY) === today || sessionStorage.getItem(KEY)) return; } catch (e) {}
+      const on = (s, f) => d.querySelector(s).addEventListener('click', f);
+      on('[data-letter-close]', () => d.close());
+      on('[data-letter-today]', () => { try { localStorage.setItem(KEY, today); } catch (e) {} d.close(); });
+      on('[data-letter-read]', () => { d.dataset.openLetter = ''; d.querySelector('[data-letter-body]').focus(); });
+      d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+      // 한 번 닫으면 그 창에서 다른 페이지를 보고 돌아와도 다시 뜨지 않는다
+      d.addEventListener('close', () => { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} });
+      d.showModal();
+      document.activeElement.blur();
+    })();
+  </script>
+)}

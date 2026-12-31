@@ -35,6 +35,9 @@
   --border: hsl(205, 35%, 90%);
   --border-accent: hsl(203, 40%, 82%);
 
+  --paper: hsl(42, 45%, 97%); /* 편지지 바탕(새해 편지 팝업) */
+  --paper-line: hsl(205, 35%, 87%); /* 편지지 밑줄 */
+
   --black: hsl(0, 0%, 0%);
   --white: hsl(0, 0%, 100%);
 
@@ -66,6 +69,7 @@
   --color-border: var(--border);
   --color-border-accent: var(--border-accent);
   --color-ring: var(--ring);
+  --color-paper: var(--paper);
   --color-black: var(--black);
   --color-white: var(--white);
   --color-success: var(--success);
@@ -285,4 +289,19 @@
 /* 제목 속 하늘색 핵심 단어: 제목보다 2px 크게 */
 .accent-word {
   font-size: calc(1em + 2px);
+}
+
+/* 새해 편지 팝업: 밑줄 그어진 편지지. 줄 높이(--lh)와 밑줄 간격이 같아 글이 줄 위에 얹힌다. */
+.letter-lines {
+  --lh: 3.4rem;
+  line-height: var(--lh);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--lh) - 1px), var(--paper-line) calc(var(--lh) - 1px), var(--paper-line) var(--lh));
+}
+.letter-lines > p + p { margin-top: var(--lh); }
+/* 접힌 상태: 편지 첫머리만 보이고 아래로 갈수록 옅어진다 */
+#letter-popup:not([data-open-letter]) [data-letter-body] {
+  max-height: 21rem;
+  @variant md { max-height: 30rem; }
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, black 45%, transparent);
 }
