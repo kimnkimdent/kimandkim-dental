@@ -48,13 +48,16 @@ const letter = [
       if (!d || !d.showModal || Date.now() >= Date.parse(d.dataset.end)) return;
       const KEY = 'kimnkim-letter-hide';
       const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-      try { if (localStorage.getItem(KEY) === today || sessionStorage.getItem(KEY)) return; } catch (e) {}
+      // 새로 들어오거나 새로고침하면 항상 뜬다. 닫은 뒤 사이트 안에서 첫 화면으로 돌아올 때만 쉰다.
+      const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+      const inside = nav === 'back_forward' || (nav !== 'reload' && document.referrer.startsWith(location.origin + '/'));
+      try { if (localStorage.getItem(KEY) === today || (inside && sessionStorage.getItem(KEY))) return; } catch (e) {}
       const on = (s, f) => d.querySelector(s).addEventListener('click', f);
       on('[data-letter-close]', () => d.close());
       on('[data-letter-today]', () => { try { localStorage.setItem(KEY, today); } catch (e) {} d.close(); });
       on('[data-letter-read]', () => { d.dataset.openLetter = ''; d.querySelector('[data-letter-body]').focus(); });
       d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
-      // 한 번 닫으면 그 창에서 다른 페이지를 보고 돌아와도 다시 뜨지 않는다
+      // 닫은 것을 기억한다(위 inside일 때만 쓰인다)
       d.addEventListener('close', () => { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} });
       d.showModal();
       document.activeElement.blur();
