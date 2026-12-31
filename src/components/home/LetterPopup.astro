@@ -2,6 +2,9 @@
 // 첫 화면 새해 편지 팝업. 한국 시간 END가 지나면 저절로 뜨지 않고, 그 뒤 다시 올리면 페이지에서도 빠진다.
 // 팝업은 브라우저 기억("오늘 하루 보지 않기")과 날짜 확인이 필요해서 이 부품에만 작은 스크립트를 쓴다(사용자 요청, 2026-12-31).
 // 휴대폰: 화면 아래쪽 일부만 가린다 / PC: 가운데 카드. 다음 편지는 END·글만 바꿔 다시 쓴다.
+// 편지 글꼴(본명조 500·700). 나눔명조는 획이 가늘어 윈도우 화면에서 글자가 뭉개져 바꿨다. 첫 화면에서만 불러온다.
+import '@fontsource/noto-serif-kr/500.css';
+import '@fontsource/noto-serif-kr/700.css';
 import Mark from '../Mark.astro';
 const END = '2027-02-01T00:00:00+09:00'; // 2027년 1월 31일 밤 12시까지
 const show = Date.now() < Date.parse(END);
@@ -21,12 +24,12 @@ const letter = [
 
 {show && (
   <dialog id="letter-popup" data-end={END} data-nosnippet aria-labelledby="letter-title"
-    class="group mx-auto mt-auto mb-0 w-full max-w-none overflow-hidden rounded-t-xl bg-paper font-serif text-foreground shadow-lg backdrop:bg-secondary/60 md:my-auto md:max-w-[56rem] md:rounded-md">
+    class="group mx-auto mt-auto mb-0 w-full max-w-none overflow-hidden rounded-t-xl bg-paper font-letter font-medium text-foreground shadow-lg backdrop:bg-secondary/60 md:my-auto md:max-w-[56rem] md:rounded-md">
     <div class="flex max-h-[88svh] flex-col">
       <div data-letter-body tabindex="-1" class="min-h-0 overflow-y-auto overscroll-contain px-7 pt-8 pb-6 outline-none md:px-14 md:pt-12">
         <p class="text-15 text-foreground-muted">진료실에서 보내는 새해 편지</p>
         <h2 id="letter-title" class="mt-2 text-22 leading-snug font-bold text-primary md:text-28">올해도 덕분에 많이 웃었습니다!</h2>
-        <div class="letter-lines mt-6 text-16 break-keep md:text-18">
+        <div class="letter-lines mt-6 text-[1.7rem] break-keep md:text-18">
           {letter.map((text) => <p data-keep-line class="whitespace-pre-line">{text}</p>)}
           <p class="text-right">2026년 12월 31일<br />운정 야당동 진료실에서<br />김앤김치과 <span class="text-20 font-bold text-primary md:text-22">김정민</span> 드림</p>
         </div>

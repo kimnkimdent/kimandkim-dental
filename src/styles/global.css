@@ -86,6 +86,7 @@
 @theme {
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-serif: "Nanum Myeongjo", AppleMyungjo, Batang, serif;
+  --font-letter: "Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, Batang, serif; /* 새해 편지: 획이 굵어 작은 화면에서도 또렷한 명조 */
 
   /* 글자 크기: px 숫자가 곧 이름. text-16이 본문. */
   --text-*: initial;
@@ -293,14 +294,14 @@
 
 /* 새해 편지 팝업: 밑줄 그어진 편지지. 줄 높이(--lh)와 밑줄 간격이 같아 글이 줄 위에 얹힌다. */
 .letter-lines {
-  --lh: 3.4rem;
+  --lh: 3.6rem;
   line-height: var(--lh);
   background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--lh) - 1px), var(--paper-line) calc(var(--lh) - 1px), var(--paper-line) var(--lh));
 }
 .letter-lines > p + p { margin-top: var(--lh); }
 /* 접힌 상태: 편지 첫머리만 보이고 아래로 갈수록 옅어진다 */
 #letter-popup:not([data-open-letter]) [data-letter-body] {
-  max-height: 21rem;
+  max-height: 22rem;
   @variant md { max-height: 30rem; }
   overflow: hidden;
   mask-image: linear-gradient(to bottom, black 45%, transparent);
