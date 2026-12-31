@@ -1,6 +1,6 @@
 ---
 // 첫 화면 새해 편지 팝업. 한국 시간 END가 지나면 저절로 뜨지 않고, 그 뒤 다시 올리면 페이지에서도 빠진다.
-// 팝업은 브라우저 기억("오늘 하루 보지 않기")과 날짜 확인이 필요해서 이 부품에만 작은 스크립트를 쓴다(사용자 요청, 2026-12-31).
+// 팝업은 닫기 기억과 날짜 확인이 필요해서 이 부품에만 작은 스크립트를 쓴다(사용자 요청, 2026-12-31).
 // 휴대폰: 화면 아래쪽 일부만 가린다 / PC: 가운데 카드. 다음 편지는 END·글만 바꿔 다시 쓴다.
 // 편지 글꼴(본명조 500·700). 나눔명조는 획이 가늘어 윈도우 화면에서 글자가 뭉개져 바꿨다. 첫 화면에서만 불러온다.
 import '@fontsource/noto-serif-kr/500.css';
@@ -37,9 +37,8 @@ const letter = [
         <Mark class="mt-8 ml-auto h-9 w-auto opacity-70" />
       </div>
       <button type="button" data-letter-read class="mx-auto mb-4 min-h-12 shrink-0 cursor-pointer px-5 text-16 font-bold text-primary underline decoration-1 underline-offset-8 hover:opacity-80 group-data-[open-letter]:hidden">편지 이어서 읽기</button>
-      <div class="flex shrink-0 items-center justify-between px-4 pb-[env(safe-area-inset-bottom)] text-14 text-foreground-muted md:px-11">
-        <button type="button" data-letter-today class="min-h-12 cursor-pointer px-3 hover:text-primary">오늘 하루 보지 않기</button>
-        <button type="button" data-letter-close class="min-h-12 cursor-pointer px-3 hover:text-primary">닫기</button>
+      <div class="flex shrink-0 justify-center pb-[env(safe-area-inset-bottom)] text-16 text-foreground-muted">
+        <button type="button" data-letter-close class="min-h-12 cursor-pointer px-8 hover:text-primary">닫기</button>
       </div>
     </div>
   </dialog>
@@ -48,14 +47,12 @@ const letter = [
       const d = document.getElementById('letter-popup');
       if (!d || !d.showModal || Date.now() >= Date.parse(d.dataset.end)) return;
       const KEY = 'kimnkim-letter-hide';
-      const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
       // 새로 들어오거나 새로고침하면 항상 뜬다. 닫은 뒤 사이트 안에서 첫 화면으로 돌아올 때만 쉰다.
       const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
       const inside = nav === 'back_forward' || (nav !== 'reload' && document.referrer.startsWith(location.origin + '/'));
-      try { if (localStorage.getItem(KEY) === today || (inside && sessionStorage.getItem(KEY))) return; } catch (e) {}
+      try { if (inside && sessionStorage.getItem(KEY)) return; } catch (e) {}
       const on = (s, f) => d.querySelector(s).addEventListener('click', f);
       on('[data-letter-close]', () => d.close());
-      on('[data-letter-today]', () => { try { localStorage.setItem(KEY, today); } catch (e) {} d.close(); });
       on('[data-letter-read]', () => { d.dataset.openLetter = ''; d.querySelector('[data-letter-body]').focus(); });
       d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
       // 닫은 것을 기억한다(위 inside일 때만 쓰인다)
